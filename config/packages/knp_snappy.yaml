@@ -4,3 +4,8 @@ knp_snappy:
         binary: '%env(WKHTMLTOPDF_PATH)%'
         options:
             margin-top: 2mm
+
+    image:
+        enabled:    true
+        binary:     '%env(WKHTMLTOIMAGE_PATH)%'
+        options:    []
