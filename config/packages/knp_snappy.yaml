@@ -4,6 +4,7 @@ knp_snappy:
         binary: '%env(WKHTMLTOPDF_PATH)%'
         options:
             margin-top: 2mm
+            enable-local-file-access: true
 
     image:
         enabled:    true
