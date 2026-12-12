@@ -1,0 +1,240 @@
+<html>
+    <head>
+         {% block stylesheets %}
+            <link rel="stylesheet" type="text/css" href="{{ asset('legacy/css/pdf.css') }}">
+            <base href="http://{{app.request.host}}">
+            <meta charset="UTF-8" >
+			 <style>
+				 p,td{font-size:16px; font-weight: bold;}
+				 span{font-weight: bold;}
+				 table.header,table.accroche{border:none}
+				 table.body{width:100%;border-top: 1px #000 solid; border-bottom: none;border-right:none;border-left:none}
+				 table.body td:first-child{border-right: 1px #000 solid;}table.body td{width: 50%}
+				 table.body tr td{ vertical-align: top;}
+				 .padding-left{padding-left:15px}
+				  p,span {font-size:14px;line-height: 8px}p.title{font-size:16px;line-height: 10px}
+				 .margin-left{margin-left: 90px}
+				 table.facture{border-collapse: collapse;width:95% !important}table.facture,.facture td{ border: 1px solid black;font-size:14px}
+				 .facture td:first-child{width:10%!important;}
+				 .facture td:nth-child(2){width:10%!important;}
+				 .facture td:nth-child(3){width:10%!important;}
+				 .facture td:nth-child(4){width:20%!important;}
+				 .facture td:nth-child(5){width:25%!important;}
+				 .facture td:nth-child(6){width:20%!important;}
+				 .facture td{padding:5px;font-weight:200;}
+				 .dateKm {border-collapse: collapse;width:100% !important;border-top:1px solid #B8B8B8}
+				 .dateKm td {width:50% !important;}
+				 .dateKm tr:first-child td:first-child{border-right:1px solid #B8B8B8;}
+				 .dateKm tr:nth-child(2) td:first-child{border-right:1px solid #B8B8B8}
+				 .dateKm tr:nth-child(3) td:first-child{border-right:1px solid #B8B8B8}
+				 .dateKm tr:nth-child(4) td:first-child{border-right:1px solid #B8B8B8}
+				 .dateKm tr:first-child td{border-bottom:1px solid #B8B8B8}
+				 .dateKm tr:nth-child(2) td{border-bottom:1px solid #B8B8B8}
+				 .dateKm tr:nth-child(3) td{border-bottom:1px solid #B8B8B8}
+				 p.reg{font-size:16px;line-height:25px}
+				 p.sig{font-size:16px; line-height: 0px;}
+				 .padding-top{padding-top:10px}.padding-bottom{padding-bottom:10px}
+				 .adresse {line-height:15px}
+			 </style>
+        {% endblock %}
+    </head>
+    <body>
+        {% block header %}
+			<table class="header" style="margin-top:-10px">
+				<tr>
+					<td>
+						<figure>
+							<img src="{{ absolute_url(asset('legacy/img/header.png')) }}"/>
+						</figure>
+					</td>
+					<td>
+						<figure>
+							<img src="{{ absolute_url(asset('legacy/img/logo-car.png')) }}"/>
+						</figure>
+
+					</td>
+				</tr>
+			</table>
+			<br/>
+
+        {% endblock %}
+
+        {% block content %}
+			<table width="100%" class="accroche">
+				<thead> <!-- En-tête du tableau -->
+				   <tr>
+					   <th>	<h3>Contrat de location : {{ contrat.numContrat }} </h3> </th>
+					   <th>	<h4>Oujda, le {{ contrat.dateCreated|date('d/m/Y') }}</h4> </th>
+				   </tr>
+			   </thead>
+			</table>
+			<table class="body">
+				<tr>
+					<td>
+						<center>
+							<p class="title padding-top padding-bottom"><strong>LOCATAIRE</strong></p>
+						</center>
+					</td>
+					<td>
+						<center>
+							<p class="title padding-top padding-bottom"><strong>VEHICULE</strong></p>
+						</center>
+
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<center>
+							<span>Nom et prénom ou Raison Sociale</span>
+						</center>
+
+						<p>{{ contrat.locataire.nom }}</p>
+						<p>{{ contrat.locataire.prenom }}</p>
+						<p>{{ contrat.locataire.raisonSociale }}</p>
+						<hr>
+						<p class="adresse">Adresse au Maroc: {{ contrat.locataire.adresseMaroc }}</p>
+						<hr>
+						<p class="adresse">Adresse à l'étranger: {{ contrat.locataire.adresseEtranger }}</p>
+						<hr>
+						<p>Nationalité: {{ contrat.locataire.nationalite }}</p>
+						<hr>
+						<p>Tél: {{ contrat.locataire.phone }}</p>
+						<hr>
+							<p>CIN N°: {{ contrat.locataire.cIN }}</p>
+							<p>Passeport N°: {{ contrat.locataire.numPasseport }} </p>
+							<p>Permis de conduire: {{ contrat.locataire.permis }} </p>
+							<p>Délivré le : {{ contrat.locataire.delivrance|date('d-m-Y') }}</p>
+						<hr>
+						<center>
+							<p class="title"><strong>Deuxième Chauffeur</strong></p>
+						</center>
+						<p>Nom, prénom: {{ contrat.nomSecond }} </p>
+						<p>CIN: {{ contrat.cinSecond }} </p>
+						<p>Permis de conduire: {{ contrat.permisSecond }} </p>
+
+						<p>Délivré le :
+							{% if contrat.delivrance is not null %}
+								{{ contrat.delivrance|date('d-m-Y') }}
+							{% endif %}
+						</p>
+
+						<hr>
+						<center>
+							<p class="title"><strong>Facture</strong></p>
+						</center>
+						<table class="facture">
+								<tr>
+									<td>Nombre</td>
+									<td>Jour</td>
+									<td>Mois</td>
+									<td>Heures supplém</td>
+									<td>Prix unit</td>
+									<td>Total T.T.C</td>
+								</tr>
+								<tr>
+									<td>{{ contrat.Nombre }}</td>
+									<td>{{ contrat.jours }}</td>
+									<td>{{ contrat.mois }}</td>
+									<td>{{ contrat.heureSupp }}</td>
+									<td>{{ contrat.prixUnit }}</td>
+									<td>{{ contrat.totalTcc }}</td>
+								</tr>
+						</table>
+						<br/>
+
+						<figure>
+							<img src="{{ absolute_url(asset('legacy/img/dacia-model.jpg')) }}" width="70%"/>
+						</figure>
+						<br />
+						<p class="margin-left"> Total TTC à payer: {{  contrat.totalTccApayer  }}</p>
+						<br />
+						<p class="sig"> Signature de l'agent : </p>
+
+					</td>
+					<td>
+						<div class="padding-left">
+							<p> Marque: {{ contrat.vehicule.marque }}</p>
+							<p> N de matricule: {{ contrat.vehicule.matricule }}</p>
+							<p> Carburant: {{ contrat.vehicule.carburant }}</p>
+						</div>
+						<hr>
+						<center>
+							<p class="title"><strong>Equipement et Accessoires</strong></p>
+						</center>
+						<div class="padding-left">
+							{% for eq in contrat.vehicule.equipements %}
+								<p>{{ eq.nom }}</p>
+							{% endfor %}
+						</div>
+						<br/>
+						<table class="dateKm">
+							<tr>
+								<td>
+									<center> Date Départ </center>
+									<p> <center> {{ contrat.dateDepart|date('d-m-Y') }} </center></p>
+
+								</td>
+								<td>
+									<center> Date Retour </center>
+									<p><center> {{ contrat.dateRetour|date('d-m-Y') }} </center></p>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<center> Heure Départ </center>
+									<p> <center> {{ heureDepart }} </center></p>
+
+								</td>
+								<td>
+									<center> Heure Retour </center>
+									<p><center> {{ heureRetour }} </center></p>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<center> Km Départ </center>
+									<p> <center> {{ contrat.departKm }} </center></p>
+
+								</td>
+								<td>
+									<center> Km Retour </center>
+									<p> <center>{{ contrat.retourKm }} </center></p>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<center>Date de Retour prévu</center>
+									<p> <center> {{ contrat.dateRetourPrevu|date('d-m-Y') }} </center> </p>
+								</td>
+								<td>
+									<center> Nombre de jours </center>
+									<p> <center> {{ nbrJours }} </center> </p>
+								</td>
+							</tr>
+						</table>
+						<hr>
+							<p class="padding-left">Assurance avec Franchise:
+								{% if contrat.assuranceAvFranchise  %}
+									Oui
+									{% else %}
+									Non
+								{% endif %}
+							</p>
+						<hr>
+						<center><strong> Locataire </strong> </center>
+						<p class="reg padding-left">
+							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+							J'ai compris et j'accepte les termes et conditions imprimées sur les deux faces
+							de ce contrat de location. je suis responsable des violations de la loi de circulations
+							routières et leurs conséquences éventielles .
+						</p>
+						<p class="reg padding-left"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lu et Approuvé le: </p>
+						<p class="reg padding-left"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Signature du client: </p>
+
+					</td>
+				</tr>
+
+			</table>
+        {% endblock %}
+    </body>
+</html>

@@ -1,0 +1,133 @@
+/*
+ * Compatibility theme for the historical GLOCATION back office.
+ * It deliberately reproduces the old EasyAdmin/AdminLTE presentation;
+ * this is not the future ergonomic redesign.
+ */
+:root {
+    --sidebar-bg: #222d32;
+    --sidebar-border-color: #1a2226;
+    --sidebar-logo-color: #fff;
+    --sidebar-menu-color: #b8c7ce;
+    --sidebar-menu-icon-color: #b8c7ce;
+    --sidebar-menu-active-item-bg: #1e282c;
+    --sidebar-menu-active-item-color: #fff;
+    --sidebar-menu-hover-color: #fff;
+    --sidebar-item-hover-bg: #1e282c;
+    --sidebar-item-icon-tile-hover-bg: transparent;
+    --body-bg: #ecf0f5;
+    --content-bg: #fff;
+    --main-content-gap: 0px;
+    --main-content-border-radius: 0px;
+    --main-content-border-color: transparent;
+    --body-max-width: none;
+    --font-family-base: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@media (min-width: 992px) {
+    .wrapper {
+        grid-template-columns: 230px auto;
+    }
+
+    .main-content {
+        border: 0;
+        border-radius: 0;
+        margin: 0;
+        min-block-size: 100vh;
+    }
+
+    .ea-sidebar-logo {
+        background: #a46a1f;
+        margin-inline: calc(-1 * var(--sidebar-padding-left)) calc(-1 * var(--sidebar-padding-right));
+        padding-inline: var(--sidebar-padding-left);
+    }
+
+    .ea-sidebar-logo a {
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 50px;
+        padding: 0;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .ea-sidebar-content {
+        padding-top: 12px;
+    }
+
+    .content-wrapper {
+        padding: 0 20px 30px;
+    }
+
+    .content-top {
+        background: #fff;
+        block-size: 50px;
+        margin-inline: -20px;
+        padding-inline: 20px;
+    }
+
+    .content-header {
+        background: #ecf0f5;
+        padding: 15px 0;
+    }
+}
+
+.ea-sidebar-item {
+    border-radius: 0;
+}
+
+.ea-sidebar-item.is-active {
+    border-inline-start: 3px solid #a46a1f;
+}
+
+.ea-sidebar-item-link {
+    min-block-size: 44px;
+}
+
+.content-header-title .title {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.content-body {
+    background: #fff;
+    border-radius: 0;
+    border-top: 3px solid #a46a1f;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .1);
+    padding: 20px;
+}
+
+body.ea-index .content-body {
+    min-block-size: 0;
+}
+
+.datagrid thead th {
+    border-bottom: 2px solid #f4f4f4;
+}
+
+.datagrid tbody td {
+    background: #fff;
+    border-top-color: #f4f4f4;
+}
+
+.datagrid tbody tr:hover td {
+    background: #f5f5f5;
+}
+
+.btn-primary {
+    --button-c-tone: #a46a1f;
+}
+
+@media (max-width: 991.98px) {
+    .ea-sidebar {
+        --sidebar-bg: #222d32;
+    }
+
+    .main-content,
+    .content-header {
+        background: #ecf0f5;
+    }
+
+    .content-body {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity repository-class="App\Repository\LocataireRepository" name="App\Entity\Locataire" table="locataire">
+    <id name="id" type="integer" column="id">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="dateCreated" type="datetime" column="dateCreated" precision="0" scale="0" nullable="false"/>
+    <field name="nom" type="string" column="Nom" length="255" precision="0" scale="0" nullable="false"/>
+    <field name="prenom" type="string" column="Prenom" length="255" precision="0" scale="0" nullable="false"/>
+    <field name="cIN" type="string" column="CIN" length="255" precision="0" scale="0" nullable="false"/>
+    <field name="raisonSociale" type="string" column="RaisonSociale" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="delivrance" type="date" column="Delivrance" precision="0" scale="0" nullable="false"/>
+    <field name="delivranceVille" type="string" column="DelivranceVille" length="255" precision="0" scale="0" nullable="false"/>
+    <field name="nationalite" type="string" column="Nationalite" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="adresseMaroc" type="text" column="AdresseMaroc" precision="0" scale="0" nullable="true"/>
+    <field name="adresseEtranger" type="text" column="AdresseEtranger" precision="0" scale="0" nullable="true"/>
+    <field name="phone" type="string" column="Phone" length="255" precision="0" scale="0" nullable="false"/>
+    <field name="numPasseport" type="string" column="NumPasseport" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="profession" type="string" column="Profession" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="permis" type="string" column="Permis" length="255" precision="0" scale="0" nullable="false"/>
+    <one-to-many field="contrats" target-entity="App\Entity\Contrat" mapped-by="locataire" orphan-removal="true" fetch="LAZY">
+      <cascade>
+        <cascade-all/>
+      </cascade>
+    </one-to-many>
+  </entity>
+</doctrine-mapping>

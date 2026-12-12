@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity repository-class="App\Repository\ContratRepository" name="App\Entity\Contrat" table="contrat">
+    <id name="id" type="integer" column="id">
+      <generator strategy="IDENTITY"/>
+    </id>
+    <field name="dateCreated" type="datetime" column="dateCreated" precision="0" scale="0" nullable="false"/>
+    <field name="departKm" type="string" column="departKm" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="retourKm" type="string" column="retourKm" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="dateRetourPrevu" type="date" column="dateRetourPrevu" precision="0" scale="0" nullable="false"/>
+    <field name="dateDepart" type="datetime" column="dateDepart" precision="0" scale="0" nullable="false"/>
+    <field name="dateRetour" type="datetime" column="dateRetour" precision="0" scale="0" nullable="false"/>
+    <field name="assuranceAvFranchise" type="boolean" column="assuranceAvFranchise" precision="0" scale="0" nullable="true"/>
+    <field name="numContrat" type="string" column="numContrat" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="nomSecond" type="string" column="nomSecond" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="prenomSecond" type="string" column="prenomSecond" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="cinSecond" type="string" column="cinSecond" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="permisSecond" type="string" column="permisSecond" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="Nombre" type="string" column="Nombre" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="jours" type="string" column="jours" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="mois" type="string" column="mois" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="heureSupp" type="string" column="heureSupp" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="prixUnit" type="string" column="prixUnit" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="totalTcc" type="string" column="totalTcc" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="fraisRemise" type="string" column="fraisRemise" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="lieu" type="string" column="lieu" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="avance" type="string" column="avance" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="diverses" type="string" column="diverses" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="kilometrage" type="string" column="kilometrage" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="totalTccApayer" type="string" column="totalTccApayer" length="255" precision="0" scale="0" nullable="true"/>
+    <field name="delivrance" type="date" column="Delivrance" precision="0" scale="0" nullable="true"/>
+    <one-to-one field="facture" target-entity="App\Entity\Facture" fetch="LAZY">
+      <cascade>
+        <cascade-remove/>
+        <cascade-persist/>
+      </cascade>
+      <join-columns>
+        <join-column name="facture_id" referenced-column-name="id"/>
+      </join-columns>
+    </one-to-one>
+    <many-to-one field="locataire" target-entity="App\Entity\Locataire" inversed-by="contrats" fetch="LAZY">
+      <join-columns>
+        <join-column name="locataire_id" referenced-column-name="id" nullable="false"/>
+      </join-columns>
+    </many-to-one>
+    <many-to-one field="vehicule" target-entity="App\Entity\Vehicule" inversed-by="contrats" fetch="LAZY">
+      <join-columns>
+        <join-column name="vehicule_id" referenced-column-name="id" nullable="false"/>
+      </join-columns>
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

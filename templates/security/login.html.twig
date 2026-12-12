@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GLOCATION</title>
+    <link rel="stylesheet" href="{{ asset('legacy/css/login.css') }}">
+</head>
+<body>
+    <main class="container">
+        {% if error %}
+            <div class="login-error">Identifiants incorrects.</div>
+        {% endif %}
+        {% for message in app.flashes('success') %}
+            <div class="login-success">{{ message }}</div>
+        {% endfor %}
+
+        <div class="well">
+            <img class="login-logo" src="{{ asset('legacy/img/logo-car-transparent.png') }}" alt="EL BEZAZI LOCATION">
+            <form method="post" class="form-horizontal">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur :</label>
+                    <input type="text" id="username" name="_username" value="{{ last_username }}" required autofocus class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe :</label>
+                    <input type="password" id="password" name="_password" required class="form-control">
+                </div>
+
+                <div class="form-group remember-me">
+                    <input type="checkbox" id="remember_me" name="_remember_me" value="on">
+                    <label for="remember_me">Se souvenir de moi</label>
+                </div>
+
+                <button type="submit" class="btn">Connexion</button>
+            </form>
+        </div>
+        <p><a href="{{ path('password_reset_request') }}">Mot de passe oublié ?</a></p>
+    </main>
+</body>
+</html>
